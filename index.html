@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roteiro Cultural • Salvador (4 dias) — Afro & História</title>
+  <meta name="description" content="Roteiro cultural de 4 dias em Salvador com foco histórico e afro-brasileiro, respeitando dias de funcionamento, com margens para deslocamentos e pausas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg0:#07070A;
+      --bg1:#0D0B12;
+      --ink:#F3F1EA;
+      --muted:#B7B2A6;
+      --muted2:#8A857C;
+      --line:rgba(255,255,255,.10);
+      --glass:rgba(255,255,255,.06);
+      --glass2:rgba(255,255,255,.10);
+
+      /* palette: obsidian + gold + verdigris + hibiscus */
+      --gold:#D9B26A;
+      --verd:#39C6B5;
+      --hib:#FF4D6D;
+      --cobalt:#5B7CFF;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 40px rgba(0,0,0,.35);
+
+      --r1: 18px;
+      --r2: 28px;
+
+      --max: 1180px;
+      --pad: clamp(16px, 4vw, 34px);
+
+      --h1: clamp(34px, 5.6vw, 64px);
+      --h2: clamp(20px, 2.6vw, 30px);
+      --h3: clamp(16px, 2.2vw, 20px);
+      --p: clamp(14px, 1.6vw, 16px);
+
+      --lh: 1.55;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(1100px 700px at 18% 22%, rgba(57,198,181,.18), transparent 60%),
+                  radial-gradient(900px 700px at 78% 18%, rgba(217,178,106,.18), transparent 55%),
+                  radial-gradient(850px 700px at 70% 82%, rgba(255,77,109,.12), transparent 55%),
+                  radial-gradient(900px 900px at 20% 90%, rgba(91,124,255,.12), transparent 55%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--ink);
+      overflow-x:hidden;
+    }
+
+    /* subtle grain */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:-40%;
+      pointer-events:none;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.20;
+      transform:rotate(6deg);
+    }
+
+    a{color:inherit}
+    .wrap{
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      padding: var(--pad);
+    }
+
+    /* Top nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,7,10,.78), rgba(7,7,10,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 14px var(--pad);
+      width:min(var(--max), 100%);
+      margin:0 auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 220px;
+    }
+    .sigil{
+      width:38px;height:38px;border-radius:14px;
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(217,178,106,.85), transparent 70%),
+        radial-gradient(18px 18px at 70% 65%, rgba(57,198,181,.75), transparent 70%),
+        radial-gradient(18px 18px at 60% 25%, rgba(255,77,109,.65), transparent 70%),
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .sigil:after{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      transform: translateX(-130%) skewX(-18deg);
+      animation: sheen 4.4s ease-in-out infinite;
+      opacity:.55;
+    }
+    @keyframes sheen{
+      0%,55%{ transform: translateX(-130%) skewX(-18deg); }
+      85%,100%{ transform: translateX(130%) skewX(-18deg); }
+    }
+    .brand h1{
+      font-family: Fraunces, serif;
+      font-weight: 650;
+      font-size: 16px;
+      line-height:1.1;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .brand .sub{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+    }
+
+    .navlinks{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 999px;
+      text-decoration:none;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      user-select:none;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.22);
+    }
+    .chip:active{ transform: translateY(0px) scale(.99); }
+
+    .chip svg{opacity:.9}
+    .cta{
+      background: linear-gradient(135deg, rgba(217,178,106,.18), rgba(57,198,181,.10));
+      border-color: rgba(217,178,106,.35);
+    }
+    .cta:hover{
+      background: linear-gradient(135deg, rgba(217,178,106,.22), rgba(57,198,181,.14));
+      border-color: rgba(217,178,106,.5);
+    }
+
+    /* Hero */
+    .hero{
+      padding: clamp(18px, 4vw, 34px) 0 20px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(14px, 3.2vw, 24px);
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .brand{min-width:auto}
+    }
+
+    .heroCard{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border-radius: var(--r2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .heroCard .inner{
+      padding: clamp(18px, 4vw, 34px);
+      position:relative;
+      z-index:2;
+    }
+    .heroTitle{
+      font-family: Fraunces, serif;
+      font-size: var(--h1);
+      line-height: 1.02;
+      letter-spacing: -0.4px;
+      margin: 0 0 12px 0;
+    }
+    .heroLead{
+      margin:0 0 18px 0;
+      font-size: clamp(14px, 1.7vw, 17px);
+      color: rgba(243,241,234,.86);
+      max-width: 62ch;
+    }
+    .kpiRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+    .kpi{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      min-width: 150px;
+    }
+    .kpi b{
+      font-family: Fraunces, serif;
+      font-weight: 650;
+      letter-spacing:.2px;
+      color: var(--ink);
+    }
+    .kpi span{ color: var(--muted); font-size: 12px; }
+
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(520px 300px at 18% 20%, rgba(217,178,106,.22), transparent 60%),
+        radial-gradient(560px 360px at 70% 30%, rgba(57,198,181,.18), transparent 60%),
+        radial-gradient(520px 360px at 70% 80%, rgba(255,77,109,.14), transparent 65%);
+      opacity:.95;
+      z-index:1;
+    }
+
+    .sideCard{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(0,0,0,.28), rgba(255,255,255,.03));
+      border-radius: var(--r2);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .sideCard .inner{
+      padding: clamp(16px, 3.6vw, 26px);
+      position:relative;
+      z-index:2;
+    }
+    .sideCard h2{
+      font-family: Fraunces, serif;
+      font-size: var(--h2);
+      margin: 0 0 10px 0;
+      letter-spacing: -0.2px;
+    }
+    .note{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: var(--lh);
+      margin:0;
+    }
+    .pillRow{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .pill{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 12px;
+      background: rgba(255,255,255,.05);
+      color: rgba(243,241,234,.90);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .pill i{
+      width:10px; height:10px; border-radius:99px;
+      display:inline-block;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217,178,106,.12);
+    }
+    .pill[data-tone="afro"] i{ background: var(--hib); box-shadow: 0 0 0 3px rgba(255,77,109,.12); }
+    .pill[data-tone="arte"] i{ background: var(--verd); box-shadow: 0 0 0 3px rgba(57,198,181,.12); }
+    .pill[data-tone="log"] i{ background: var(--cobalt); box-shadow: 0 0 0 3px rgba(91,124,255,.12); }
+
+    .sideCard:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.05), transparent 40%),
+        radial-gradient(420px 240px at 70% 30%, rgba(91,124,255,.16), transparent 60%),
+        radial-gradient(360px 240px at 25% 80%, rgba(255,77,109,.12), transparent 60%);
+      opacity: .9;
+      z-index:1;
+    }
+
+    /* Controls */
+    .controls{
+      margin-top: 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .toggleRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 650;
+      letter-spacing:.2px;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.28);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.26);
+    }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(217,178,106,.20), rgba(255,77,109,.10));
+      border-color: rgba(217,178,106,.38);
+    }
+    .btn.primary:hover{
+      background: linear-gradient(135deg, rgba(217,178,106,.25), rgba(255,77,109,.13));
+      border-color: rgba(217,178,106,.52);
+    }
+    .btn .kbd{
+      font-size: 12px;
+      color: rgba(243,241,234,.70);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .filters{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .seg{
+      display:inline-flex;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.18);
+      padding:6px;
+      border-radius: 999px;
+      gap:6px;
+    }
+    .seg button{
+      border:0;
+      background: transparent;
+      color: rgba(243,241,234,.78);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 650;
+      font-size: 12px;
+      letter-spacing:.2px;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .seg button:hover{ background: rgba(255,255,255,.06); color: rgba(243,241,234,.92); }
+    .seg button[aria-pressed="true"]{
+      background: rgba(255,255,255,.10);
+      color: var(--ink);
+      box-shadow: 0 10px 22px rgba(0,0,0,.28);
+    }
+
+    /* Section */
+    section{
+      margin-top: 22px;
+    }
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      margin: 26px 0 12px;
+    }
+    .sectionHead h2{
+      font-family: Fraunces, serif;
+      margin:0;
+      font-size: clamp(22px, 3vw, 36px);
+      letter-spacing: -0.25px;
+    }
+    .sectionHead p{
+      margin:0;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Day cards layout */
+    .days{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .day{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.20));
+      border-radius: var(--r2);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .dayHeader{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background:
+        linear-gradient(90deg, rgba(217,178,106,.10), transparent 35%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    }
+    .dayHeader h3{
+      font-family: Fraunces, serif;
+      font-size: clamp(18px, 2.4vw, 26px);
+      margin:0;
+      letter-spacing:-.2px;
+    }
+    .dayHeader .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    .tag{
+      font-size: 12px;
+      color: rgba(243,241,234,.86);
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 7px 10px;
+      border-radius: 999px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      white-space:nowrap;
+    }
+    .tag .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217,178,106,.12);
+    }
+    .tag.afro .dot{ background: var(--hib); box-shadow: 0 0 0 3px rgba(255,77,109,.12); }
+    .tag.arte .dot{ background: var(--verd); box-shadow: 0 0 0 3px rgba(57,198,181,.12); }
+    .tag.log .dot{ background: var(--cobalt); box-shadow: 0 0 0 3px rgba(91,124,255,.12); }
+
+    .dayBody{
+      padding: 14px 18px 18px;
+    }
+
+    .timeline{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stop{
+      display:grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      position:relative;
+      overflow:hidden;
+      transform-origin: left center;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .stop:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.20);
+    }
+    .time{
+      font-weight: 800;
+      letter-spacing:.4px;
+      color: rgba(243,241,234,.92);
+      font-size: 13px;
+      padding-top: 2px;
+    }
+    .content h4{
+      margin:0;
+      font-size: 15px;
+      letter-spacing:.15px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+    }
+    .content p{
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:8px;
+    }
+    .badge{
+      font-size: 11px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      color: rgba(243,241,234,.82);
+      white-space:nowrap;
+    }
+    .badge strong{ color: rgba(243,241,234,.92); font-weight:800; }
+    .badge.must{
+      border-color: rgba(217,178,106,.42);
+      background: rgba(217,178,106,.10);
+      color: rgba(243,241,234,.94);
+    }
+    .badge.closed{
+      border-color: rgba(255,77,109,.40);
+      background: rgba(255,77,109,.10);
+      color: rgba(243,241,234,.92);
+    }
+
+    .stop:before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(240px 120px at 18% 30%, rgba(217,178,106,.14), transparent 60%),
+        radial-gradient(220px 120px at 80% 70%, rgba(57,198,181,.10), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    @media (max-width: 560px){
+      .stop{ grid-template-columns: 1fr; }
+      .time{ font-size:12px; }
+    }
+
+    /* Food */
+    .foodGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 880px){
+      .foodGrid{ grid-template-columns: 1fr; }
+    }
+    .foodCard{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.22));
+      border-radius: var(--r2);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .foodCard .inner{ padding: 18px; position:relative; z-index:2; }
+    .foodCard h3{
+      font-family: Fraunces, serif;
+      margin:0 0 10px 0;
+      letter-spacing:-.2px;
+      font-size: 22px;
+    }
+    .foodCard ul{
+      margin:0;
+      padding-left: 16px;
+      color: rgba(243,241,234,.88);
+    }
+    .foodCard li{
+      margin: 8px 0;
+      line-height: 1.55;
+      color: rgba(243,241,234,.86);
+    }
+    .foodCard small{
+      color: var(--muted);
+      display:block;
+      margin-top: 10px;
+      line-height:1.55;
+    }
+    .foodCard:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(480px 220px at 18% 20%, rgba(255,77,109,.10), transparent 60%),
+        radial-gradient(420px 240px at 75% 65%, rgba(217,178,106,.14), transparent 60%);
+      opacity:.85;
+      z-index:1;
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      background: rgba(0,0,0,.18);
+    }
+    .foot{
+      padding: 18px var(--pad);
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      color: var(--muted);
+      font-size: 12px;
+      line-height:1.5;
+    }
+
+    /* Reveal */
+    .reveal{
+      opacity:0;
+      transform: translateY(12px);
+      filter: blur(1px);
+      transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Print */
+    @media print{
+      header, .controls { display:none !important; }
+      body{ background:#fff; color:#111; }
+      body:before{ display:none; }
+      .heroCard, .sideCard, .day, .foodCard{
+        box-shadow:none !important;
+        background: #fff !important;
+        border-color: #ddd !important;
+      }
+      .tag, .badge, .chip, .btn, .seg{ border-color:#ddd !important; background:#f7f7f7 !important; color:#111 !important;}
+      .note, .content p, .foot{ color:#333 !important; }
+      .stop{ background:#fff !important; border-color:#ddd !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav" role="navigation" aria-label="Navegação principal">
+      <div class="brand">
+        <div class="sigil" aria-hidden="true"></div>
+        <div>
+          <h1>Roteiro Cultural • Salvador</h1>
+          <div class="sub">4 dias • Afro & História • com pausas + deslocamento</div>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a class="chip" href="#dias" aria-label="Ir para o roteiro">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Roteiro
+        </a>
+        <a class="chip" href="#comer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 3v7a4 4 0 0 0 4 4v7M8 3v7M14 3v10a4 4 0 0 0 4 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Onde comer
+        </a>
+        <button class="chip cta" id="btnPrint" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 8V4h10v4M7 17h10v3H7v-3ZM6 10h12a3 3 0 0 1 3 3v3h-4v-2H7v2H3v-3a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroGrid">
+        <article class="heroCard reveal">
+          <div class="inner">
+            <h2 class="heroTitle">Quatro dias para entender Salvador <span style="color:var(--gold)">de verdade</span>.</h2>
+            <p class="heroLead">
+              Curadoria cultural com foco histórico e afro-brasileiro, respeitando <b>dias de funcionamento</b> e com
+              <b>margem real</b> para deslocamentos, pausas e imprevistos. Saída/retorno por carro a partir de <b>Ipitanga</b>,
+              mas com exploração a pé onde faz sentido (especialmente no Centro Histórico).
+            </p>
+
+            <div class="kpiRow" aria-label="Destaques do plano">
+              <div class="kpi">
+                <b>Indispensáveis</b>
+                <span>MUNCAB • Pelourinho (igrejas) • MAM-BA</span>
+              </div>
+              <div class="kpi">
+                <b>Ritmo</b>
+                <span>Denso, porém respirável (janelas de pausa)</span>
+              </div>
+              <div class="kpi">
+                <b>Operação</b>
+                <span>Segunda com mais “cidade aberta”; museus fortes ter/qua</span>
+              </div>
+            </div>
+
+            <div class="controls" aria-label="Controles do roteiro">
+              <div class="toggleRow">
+                <button class="btn primary" id="btnExpand" type="button" aria-expanded="false">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  Abrir tudo
+                  <span class="kbd">E</span>
+                </button>
+                <button class="btn" id="btnCollapse" type="button" aria-expanded="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  Fechar detalhes
+                  <span class="kbd">C</span>
+                </button>
+              </div>
+
+              <div class="filters" aria-label="Filtros">
+                <div class="seg" role="group" aria-label="Filtro de indispensáveis">
+                  <button type="button" class="segBtn" data-filter="all" aria-pressed="true">Tudo</button>
+                  <button type="button" class="segBtn" data-filter="must" aria-pressed="false">Só indispensáveis</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="sideCard reveal">
+          <div class="inner">
+            <h2>Como usar (sem estresse)</h2>
+            <p class="note">
+              <b>Carro até a borda do Centro Histórico</b> + caminhada interna (paralelepípedo).
+              Planeje <b>+15 a 25 min</b> para estacionar e ajustar o ritmo.
+              Valores e horários podem mudar — use isto como base e confirme no dia.
+            </p>
+
+            <div class="pillRow" aria-label="Pilares do roteiro">
+              <span class="pill" data-tone="log"><i></i> Margem de deslocamento</span>
+              <span class="pill" data-tone="afro"><i></i> Afro-brasilidade</span>
+              <span class="pill" data-tone="arte"><i></i> Arte + cidade</span>
+              <span class="pill"><i></i> Igrejas essenciais</span>
+            </div>
+
+            <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,.10); padding-top:14px;">
+              <p class="note">
+                <b>Regra de ouro de segunda-feira:</b> muitos museus fecham. Então a segunda vira o dia de
+                paisagem histórica, urbanismo e símbolos afro em espaço público — e deixa o “núcleo museológico”
+                para terça/quarta.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="dias">
+      <div class="sectionHead">
+        <div>
+          <h2>Roteiro (Domingo a Quarta)</h2>
+          <p>
+            Inclui pausas para café/banheiro/respirar. “Indispensável” = vale ajustar o resto para caber.
+            Onde houver dúvidas de horário/valor, está marcado como <b>estimativa</b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="days">
+
+        <!-- Domingo -->
+        <article class="day reveal" data-day="domingo">
+          <div class="dayHeader">
+            <div>
+              <h3>DOMINGO • Chegada + aquecimento leve (sem corrida)</h3>
+              <div class="meta" aria-label="Características do dia">
+                <span class="tag log"><span class="dot"></span>Logística: Ipitanga → orla</span>
+                <span class="tag afro"><span class="dot"></span>Afro em espaço público</span>
+              </div>
+            </div>
+            <div class="meta">
+              <span class="tag"><span class="dot"></span>Objetivo: entrar no clima</span>
+            </div>
+          </div>
+
+          <div class="dayBody">
+            <details class="dayDetails">
+              <summary class="chip" style="display:inline-flex; margin-bottom:12px;">
+                Ver programação sugerida
+              </summary>
+
+              <div class="timeline">
+                <div class="stop" data-must="false">
+                  <div class="time">16:00–17:00</div>
+                  <div class="content">
+                    <h4>Chegada • Ipitanga/Aeroporto → casa</h4>
+                    <p>Check-in, água, protetor solar, calçado confortável. Ajuste do “fuso” (cansaço de viagem).</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 60 min</span>
+                      <span class="badge"><strong>Dica</strong> separar documentos/ingressos</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">17:30–18:30</div>
+                  <div class="content">
+                    <h4>Dique do Tororó (Orixás) <span class="badge must">muito recomendado</span></h4>
+                    <p>Leitura afro-religiosa a céu aberto + fotos ao pôr do sol (sem exigir caminhada longa).</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">19:30–21:00</div>
+                  <div class="content">
+                    <h4>Jantar tranquilo (perto do trajeto)</h4>
+                    <p>Primeira noite: escolha algo sem “fila” e sem deslocamento longo. Amanhã começa o dia pesado.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 30 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- Segunda -->
+        <article class="day reveal" data-day="segunda">
+          <div class="dayHeader">
+            <div>
+              <h3>SEGUNDA • Cidade aberta + símbolos + mirantes (museus fechados)</h3>
+              <div class="meta" aria-label="Características do dia">
+                <span class="tag log"><span class="dot"></span>Ritmo: intenso, mas sem correria</span>
+                <span class="tag afro"><span class="dot"></span>Afro: leitura urbana</span>
+                <span class="tag"><span class="dot"></span>Baixa demanda de bilheteria</span>
+              </div>
+            </div>
+            <div class="meta">
+              <span class="tag"><span class="dot"></span>Evita frustração de “fechado”</span>
+            </div>
+          </div>
+
+          <div class="dayBody">
+            <details class="dayDetails">
+              <summary class="chip" style="display:inline-flex; margin-bottom:12px;">
+                Ver programação (segunda)
+              </summary>
+
+              <div class="timeline">
+                <div class="stop" data-must="false">
+                  <div class="time">09:30–10:30</div>
+                  <div class="content">
+                    <h4>Farol da Barra + Forte de Santo Antônio <span class="badge must">indispensável</span></h4>
+                    <p>Fundação/defesa da cidade + leitura da Baía de Todos-os-Santos. Ideal para “abrir” Salvador.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> diário (geralmente 09–18)</span>
+                      <span class="badge"><strong>Entrada</strong> estim. R$ 10–20</span>
+                      <span class="badge"><strong>Tempo</strong> 60–90 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">10:45–11:30</div>
+                  <div class="content">
+                    <h4>Caminhada curta: Barra → Morro do Cristo (mirante)</h4>
+                    <p>Se o sol estiver forte, faça em ritmo lento. Alternativa: apenas mirante e volta.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Pausa</strong> água + sombra</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">12:00–13:30</div>
+                  <div class="content">
+                    <h4>Almoço (Barra / Graça / Vitória)</h4>
+                    <p>Escolha um lugar “sem pressa”. Deixe 20–30 min para deslocamento + estacionar.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 90 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">14:00–14:50</div>
+                  <div class="content">
+                    <h4>Igreja do Bonfim (externo + entorno)</h4>
+                    <p>Mesmo sem “museu”, é um símbolo poderoso: fé popular, fitinhas, identidade urbana.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Entrada</strong> geralmente gratuita (doação opcional)</span>
+                      <span class="badge"><strong>Tempo</strong> 40–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">15:15–16:10</div>
+                  <div class="content">
+                    <h4>Elevador Lacerda (vista) + Praça Municipal (externo)</h4>
+                    <p>Leitura do “alto/baixo”: cidade alta política/administrativa versus cidade baixa comercial.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> diário</span>
+                      <span class="badge"><strong>Tarifa</strong> simbólica (varia)</span>
+                      <span class="badge"><strong>Tempo</strong> 30–50 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">16:20–17:10</div>
+                  <div class="content">
+                    <h4>Mercado Modelo (se estiver aberto) <span class="badge">opcional</span></h4>
+                    <p>Bom para artesanato e leitura do turismo/consumo. Se estiver cheio demais, pule.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> seg–sáb (em geral)</span>
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 40–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">17:40–18:30</div>
+                  <div class="content">
+                    <h4>Pôr do sol: Rio Vermelho (orla) <span class="badge">alternativa</span></h4>
+                    <p>Fechamento leve: mar, energia do bairro, e jantar em seguida (boa transição para os museus de terça).</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 40–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">19:30–21:30</div>
+                  <div class="content">
+                    <h4>Jantar (Rio Vermelho / Centro / Vitória)</h4>
+                    <p>Escolha uma “experiência afro-baiana” ou um custo-benefício bem resolvido (lista abaixo).</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 120 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">Nota</div>
+                  <div class="content">
+                    <h4>Segunda: o que <span style="color:var(--hib)">NÃO</span> colocar</h4>
+                    <p>
+                      <b>Casa das Histórias</b>, <b>Cidade da Música</b>, <b>Casa do Carnaval</b>, <b>Casa de Jorge Amado</b>, <b>MUNCAB</b> e <b>MAM</b>
+                      costumam operar <b>de terça a domingo</b> — então ficam para terça/quarta.
+                    </p>
+                    <div class="badges">
+                      <span class="badge closed"><strong>Evite</strong> frustração de fechado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- Terça -->
+        <article class="day reveal" data-day="terca">
+          <div class="dayHeader">
+            <div>
+              <h3>TERÇA • Centro Histórico profundo (museus + igrejas) — dia “núcleo”</h3>
+              <div class="meta" aria-label="Características do dia">
+                <span class="tag"><span class="dot"></span>Pelourinho a pé</span>
+                <span class="tag afro"><span class="dot"></span>Afro + memória</span>
+                <span class="tag log"><span class="dot"></span>Chegar cedo ajuda muito</span>
+              </div>
+            </div>
+            <div class="meta">
+              <span class="tag"><span class="dot"></span>Bilheterias: ter–dom</span>
+            </div>
+          </div>
+
+          <div class="dayBody">
+            <details class="dayDetails" open>
+              <summary class="chip" style="display:inline-flex; margin-bottom:12px;">
+                Ver programação (terça)
+              </summary>
+
+              <div class="timeline">
+                <div class="stop" data-must="true">
+                  <div class="time">09:20–10:00</div>
+                  <div class="content">
+                    <h4>Chegada + estacionamento (bordas do Centro)</h4>
+                    <p>Deixe o carro e faça o resto a pé. Paralelepípedo: tênis confortável.</p>
+                    <div class="badges">
+                      <span class="badge must">indispensável (logística)</span>
+                      <span class="badge"><strong>Margem</strong> 40 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="true">
+                  <div class="time">10:00–10:40</div>
+                  <div class="content">
+                    <h4>Catedral Basílica (Sé) <span class="badge must">indispensável</span></h4>
+                    <p>Começo ótimo para situar o poder colonial/religioso na malha urbana.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> diário (varia)</span>
+                      <span class="badge"><strong>Entrada</strong> geralmente gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 30–45 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="true">
+                  <div class="time">10:50–11:40</div>
+                  <div class="content">
+                    <h4>Igreja e Convento de São Francisco <span class="badge must">indispensável</span></h4>
+                    <p>Barroco baiano em alta voltagem (ouro, talha, memória). É um “não dá pra pular”.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> diário (ver no dia)</span>
+                      <span class="badge"><strong>Entrada</strong> estim. R$ 10–15</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="true">
+                  <div class="time">11:50–12:25</div>
+                  <div class="content">
+                    <h4>Igreja do Rosário dos Pretos <span class="badge must">indispensável</span></h4>
+                    <p>Um dos pontos mais fortes para conectar urbanismo, irmandades e presença negra na cidade.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> diário (varia)</span>
+                      <span class="badge"><strong>Entrada</strong> geralmente gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 25–40 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">12:30–14:00</div>
+                  <div class="content">
+                    <h4>Almoço no Centro Histórico (com pausa real)</h4>
+                    <p>Deixe a tarde respirar. Aproveite para hidratar e revisar os próximos ingressos.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 90 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="true">
+                  <div class="time">14:05–15:15</div>
+                  <div class="content">
+                    <h4>Casa das Histórias de Salvador <span class="badge must">indispensável</span></h4>
+                    <p>Museu narrativo para “amarrar” camadas da cidade (ótimo para quem gosta de cultura sem ser cansativo).</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> ter–dom (geralmente 10–17)</span>
+                      <span class="badge"><strong>Entrada</strong> estim. ~R$ 20</span>
+                      <span class="badge"><strong>Tempo</strong> 60–75 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">15:25–16:20</div>
+                  <div class="content">
+                    <h4>Cidade da Música da Bahia <span class="badge">recomendado</span></h4>
+                    <p>Um respiro sensorial: música como história social. Bom “contraponto” após a Casa das Histórias.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> ter–dom (geralmente 10–17)</span>
+                      <span class="badge"><strong>Entrada</strong> estim. ~R$ 20</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">16:30–17:20</div>
+                  <div class="content">
+                    <h4>Casa do Carnaval da Bahia <span class="badge">recomendado</span></h4>
+                    <p>Leitura do carnaval como fenômeno político-cultural (não só festa). Interativo e leve.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> ter–dom (geralmente 10–17)</span>
+                      <span class="badge"><strong>Entrada</strong> estim. ~R$ 20</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">17:30–18:30</div>
+                  <div class="content">
+                    <h4>Pôr do sol no Santo Antônio Além do Carmo</h4>
+                    <p>Final perfeito depois do dia de Pelô: mirantes, casario e um clima mais calmo.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">19:30–21:30</div>
+                  <div class="content">
+                    <h4>Jantar no Santo Antônio / Centro</h4>
+                    <p>Escolha um lugar com “clima de bairro” — é a noite mais gostosa para ficar no Centro.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 120 min</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- Quarta -->
+        <article class="day reveal" data-day="quarta">
+          <div class="dayHeader">
+            <div>
+              <h3>QUARTA • Afro + arte + cidade baixa (Solar do Unhão + Comércio)</h3>
+              <div class="meta" aria-label="Características do dia">
+                <span class="tag afro"><span class="dot"></span>MUNCAB (afro)</span>
+                <span class="tag arte"><span class="dot"></span>MAM-BA (arte)</span>
+                <span class="tag log"><span class="dot"></span>Cidade baixa</span>
+              </div>
+            </div>
+            <div class="meta">
+              <span class="tag"><span class="dot"></span>Plano B se chover</span>
+            </div>
+          </div>
+
+          <div class="dayBody">
+            <details class="dayDetails" open>
+              <summary class="chip" style="display:inline-flex; margin-bottom:12px;">
+                Ver programação (quarta)
+              </summary>
+
+              <div class="timeline">
+                <div class="stop" data-must="true">
+                  <div class="time">10:20–12:00</div>
+                  <div class="content">
+                    <h4>MUNCAB <span class="badge must">indispensável</span></h4>
+                    <p>Um dos museus-chave para cultura afro-brasileira em Salvador (e no Brasil). Reserve tempo de verdade.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> ter–dom</span>
+                      <span class="badge"><strong>Entrada</strong> estim. R$ 20 (meia ~R$ 10)</span>
+                      <span class="badge"><strong>Tempo</strong> 90–120 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">12:15–13:45</div>
+                  <div class="content">
+                    <h4>Almoço (Centro / Comércio / Vitória)</h4>
+                    <p>Escolha por logística: o objetivo é chegar bem ao Solar do Unhão depois.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 90 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="true">
+                  <div class="time">14:15–16:00</div>
+                  <div class="content">
+                    <h4>MAM-BA (Solar do Unhão) <span class="badge must">indispensável</span></h4>
+                    <p>Arquitetura + arte + Baía. Mesmo quem “não é de museu” costuma amar. Ótimo para fotos e respiro.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> ter–dom (geralmente 10–18)</span>
+                      <span class="badge"><strong>Entrada</strong> geralmente gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 90–120 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">16:20–17:20</div>
+                  <div class="content">
+                    <h4>Mercado Modelo + arredores (Comércio) <span class="badge">opcional</span></h4>
+                    <p>Se ainda não foram na segunda, este é um bom encaixe. Se já foram, troque por café + vista.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> seg–sáb (em geral)</span>
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">17:30–18:15</div>
+                  <div class="content">
+                    <h4>Elevador Lacerda (subir/descer) <span class="badge">se fizer sentido</span></h4>
+                    <p>Fechamento simbólico: “costura” cidade alta e baixa. Bom para terminar com vista.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> diário</span>
+                      <span class="badge"><strong>Tarifa</strong> simbólica</span>
+                      <span class="badge"><strong>Tempo</strong> 20–45 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">19:30–21:30</div>
+                  <div class="content">
+                    <h4>Jantar (Vitória / Barra / Rio Vermelho)</h4>
+                    <p>Escolha por energia: se estiverem cansados, Vitória/Barra tende a ser mais fácil de operar.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Margem</strong> 120 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">Plano B (chuva)</div>
+                  <div class="content">
+                    <h4>Se chover forte</h4>
+                    <p>Priorize MUNCAB e, em seguida, um café longo + MAM (se der). Mercado/Elevador viram opcionais.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Estratégia</strong> manter indoor</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- Quinta? (Não) -->
+        <article class="day reveal" data-day="extra">
+          <div class="dayHeader">
+            <div>
+              <h3>BÔNUS • Se sobrar tempo (trocas rápidas)</h3>
+              <div class="meta" aria-label="Características do dia">
+                <span class="tag"><span class="dot"></span>Cartas na manga</span>
+                <span class="tag log"><span class="dot"></span>Sem travar o roteiro</span>
+              </div>
+            </div>
+            <div class="meta">
+              <span class="tag"><span class="dot"></span>Use como “encaixe”</span>
+            </div>
+          </div>
+
+          <div class="dayBody">
+            <details class="dayDetails">
+              <summary class="chip" style="display:inline-flex; margin-bottom:12px;">
+                Ver opções bônus
+              </summary>
+
+              <div class="timeline">
+                <div class="stop" data-must="false">
+                  <div class="time">Ter/Qua</div>
+                  <div class="content">
+                    <h4>Fundação Casa de Jorge Amado <span class="badge must">indispensável (se gostar de literatura)</span></h4>
+                    <p>Se não entrou na terça, encaixe antes do pôr do sol no Centro (é um “clássico” com sentido).</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Funcionamento</strong> ter–dom</span>
+                      <span class="badge"><strong>Entrada</strong> estim. R$ 10–20</span>
+                      <span class="badge"><strong>Tempo</strong> 45–60 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">Seg/Ter/Qua</div>
+                  <div class="content">
+                    <h4>Rio Vermelho (fim de tarde) <span class="badge">clima de bairro</span></h4>
+                    <p>Boa válvula de escape do Centro. Se estiverem saturados de museu, é o antídoto.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Entrada</strong> gratuita</span>
+                      <span class="badge"><strong>Tempo</strong> 60–90 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop" data-must="false">
+                  <div class="time">Qualquer</div>
+                  <div class="content">
+                    <h4>Pausa longa “sem culpa”</h4>
+                    <p>Salvador pede intervalo. Um café longo no Santo Antônio ou Vitória pode valer mais que “mais um ponto”.</p>
+                    <div class="badges">
+                      <span class="badge"><strong>Tempo</strong> 45–90 min</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </details>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="comer" class="reveal">
+      <div class="sectionHead">
+        <div>
+          <h2>Onde comer (cultural)</h2>
+          <p>
+            Separei em <b>experiências</b> (cozinha como cultura) e <b>custo-benefício</b> (bom e honesto).
+            Sugestões do seu texto original mantidas e organizadas.
+          </p>
+        </div>
+      </div>
+
+      <div class="foodGrid">
+        <article class="foodCard">
+          <div class="inner">
+            <h3>Experiências (vale ir)</h3>
+            <ul>
+              <li><b>Restaurante do SENAC Pelourinho</b> — boa pedida para “almoço de roteiro” no Centro.</li>
+              <li><b>Odoyá</b> — cozinha afro-baiana (ótimo para reforçar o tema do roteiro).</li>
+              <li><b>Casa de Tereza (Rio Vermelho)</b> — jantar com identidade baiana, bom para encerrar o dia.</li>
+            </ul>
+            <small>
+              Dica prática: use “experiência” em dias mais leves (domingo/segunda) ou como prêmio após o núcleo do Pelô (terça).
+            </small>
+          </div>
+        </article>
+
+        <article class="foodCard">
+          <div class="inner">
+            <h3>Custo-benefício (sem armadilha)</h3>
+            <ul>
+              <li><b>Cruz do Pascoal (Centro Histórico)</b> — resolve bem a fome no Centro.</li>
+              <li><b>Cafélier (Santo Antônio Além do Carmo)</b> — excelente para pausa + café (e funciona como “respiro”).</li>
+              <li><b>Cuco Bistrô (Vitória)</b> — encaixe prático quando vocês estiverem na rota MAM/Comércio/Vitória.</li>
+            </ul>
+            <small>
+              Estratégia: no Pelourinho, prefira locais que reduzam deslocamento. O ganho de energia vale mais que “caçar o perfeito”.
+            </small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal" style="margin-top:22px;">
+      <div class="sectionHead">
+        <div>
+          <h2>Checklist rápido (antes de sair)</h2>
+          <p>Para o roteiro rodar liso sem virar “maratona sofrida”.</p>
+        </div>
+      </div>
+
+      <div class="day" style="padding:0;">
+        <div class="dayBody">
+          <div class="timeline" style="margin:0;">
+            <div class="stop" data-must="false">
+              <div class="time">Essencial</div>
+              <div class="content">
+                <h4>Calçado + água + protetor</h4>
+                <p>Centro Histórico exige sola boa. Salvador exige hidratação.</p>
+                <div class="badges">
+                  <span class="badge"><strong>Levar</strong> garrafinha</span>
+                  <span class="badge"><strong>Roupas</strong> leves</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop" data-must="false">
+              <div class="time">Bilheteria</div>
+              <div class="content">
+                <h4>Confirmar horários no dia (Ter/Qua)</h4>
+                <p>Casa das Histórias, Cidade da Música, Casa do Carnaval, MUNCAB e MAM podem ajustar horários por programação.</p>
+                <div class="badges">
+                  <span class="badge"><strong>Faça</strong> checagem rápida de manhã</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop" data-must="false">
+              <div class="time">Tempo</div>
+              <div class="content">
+                <h4>Trânsito + estacionamento</h4>
+                <p>Some <b>15–25 min</b> ao “tempo do GPS”. No Centro, o gargalo é parar o carro.</p>
+                <div class="badges">
+                  <span class="badge"><strong>Margem</strong> sempre</span>
+                  <span class="badge"><strong>Evite</strong> horários de pico</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <b>Nota:</b> horários/valores podem variar por temporada, eventos e manutenção. Use como base e confirme no dia.
+      </div>
+      <div>
+        Atalhos: <b>E</b> abrir tudo • <b>C</b> fechar detalhes • <b>P</b> imprimir
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries){
+        if (e.isIntersecting) e.target.classList.add('in');
+      }
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Expand/Collapse details
+    const details = Array.from(document.querySelectorAll('.dayDetails'));
+    const btnExpand = document.getElementById('btnExpand');
+    const btnCollapse = document.getElementById('btnCollapse');
+    const btnPrint = document.getElementById('btnPrint');
+
+    function setAllDetails(open){
+      details.forEach(d => d.open = open);
+      btnExpand.setAttribute('aria-expanded', String(open));
+      btnCollapse.setAttribute('aria-expanded', String(!open));
+    }
+    btnExpand.addEventListener('click', () => setAllDetails(true));
+    btnCollapse.addEventListener('click', () => setAllDetails(false));
+
+    // Filter: must only
+    const segBtns = Array.from(document.querySelectorAll('.segBtn'));
+    let currentFilter = 'all';
+
+    function applyFilter(mode){
+      currentFilter = mode;
+      segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === mode)));
+
+      const stops = Array.from(document.querySelectorAll('.stop'));
+      stops.forEach(s => {
+        const isMust = s.getAttribute('data-must') === 'true' || s.querySelector('.badge.must');
+        if (mode === 'must') {
+          // keep only must + logistics must
+          s.style.display = isMust ? '' : 'none';
+        } else {
+          s.style.display = '';
+        }
+      });
+
+      // If filtering, ensure day sections with all stops hidden still show headers; that's fine.
+    }
+
+    segBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+
+    // Print
+    btnPrint.addEventListener('click', () => window.print());
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'e') setAllDetails(true);
+      if (k === 'c') setAllDetails(false);
+      if (k === 'p') window.print();
+      if (k === 'm') applyFilter(currentFilter === 'must' ? 'all' : 'must');
+    });
+
+    // Start with Tuesday/Wednesday open already, others closed (as authored). Ensure buttons reflect state.
+    // If any are open, treat as expanded? We'll keep buttons in neutral: expanded false.
+    btnExpand.setAttribute('aria-expanded', 'false');
+    btnCollapse.setAttribute('aria-expanded', 'true');
+  </script>
+</body>
+</html>
